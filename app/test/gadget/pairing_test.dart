@@ -108,6 +108,7 @@ void main() {
     test('full hello/decrypt/confirm replays the vector', () async {
       final v = vectors['community_app_v5']!;
       final session = PairingSession(
+        sdkToken: 'test-sdk-token',
         nodeId: _s(v, 'node_id'),
         deviceId: _s(v, 'device_id'),
         mac: _s(v, 'mac'),
@@ -159,7 +160,10 @@ void main() {
         secretKey: SecretKey(_hex(_s(v, 'mobile_rx_key_hex'))),
         aad: recordAad(_s(v, 'session_id'), 1, 0),
       );
-      expect(utf8.decode(opened), contains('pairing_confirmed'));
+      final status = jsonDecode(utf8.decode(opened));
+      expect(status['status'], 'pairing_confirmed');
+      expect(status['sdk_token'], 'test-sdk-token');
+      expect(sealed.containsKey('sdk_token'), isFalse);
     });
   });
 

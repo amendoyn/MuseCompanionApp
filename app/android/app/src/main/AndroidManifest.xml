@@ -40,7 +40,7 @@
     <!-- USB On-The-Go: flash drives and other USB devices Muse can access. -->
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
     <application
-        android:label="Muse Companion"
+        android:label="Muse Companion Fork"
         android:usesCleartextTraffic="true"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
