@@ -1096,7 +1096,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       initialValue: _settings.localTtsBase,
                       decoration: const InputDecoration(
                         labelText: 'Local TTS server (Mac)',
-                        hintText: 'http://192.168.1.96:8799',
+                        hintText: 'https://server.example:8799',
                         helperText: 'Drama 3 and Qwen3 run on the Mac. '
                             'No API key needed.',
                       ),
@@ -1557,7 +1557,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   initialValue: _settings.lmStudioUrl,
                   decoration: const InputDecoration(
                     labelText: 'Server URL',
-                    hintText: 'http://100.68.208.113:1234',
+                    hintText: 'https://server.example:1234',
                     border: OutlineInputBorder(),
                   ),
                   keyboardType: TextInputType.url,
@@ -1601,7 +1601,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     initialValue: _settings.systemOneUrl,
                     decoration: const InputDecoration(
                       labelText: 'SystemOne URL',
-                      hintText: 'http://100.68.208.113:8765',
+                      hintText: 'https://server.example:8765',
                       border: OutlineInputBorder(),
                     ),
                     keyboardType: TextInputType.url,
@@ -2089,19 +2089,7 @@ class _TestLmStudioButtonState extends State<_TestLmStudioButton> {
 }
 
 
-/// Dropdown selector for the LM Studio model, auto-fetched from the server.
-///
-/// - Fetches GET {serverUrl}/v1/models when the settings screen opens and
-///   whenever [serverUrl] changes (debounced).
-/// - "Auto (app picks the best model)" (value '') lets the app resolve the
-///   model deterministically at task time: an agent task prefers a clef
-///   decision model, a chat task prefers a conversational model, else the
-///   first loaded model. No configuration needed.
-/// - Manual refresh button is a backup; auto-fetch is the primary path.
-/// - On fetch failure the last known list is shown with a stale badge;
-///   with no cached list it falls back to a free-text field.
-/// - A previously saved id missing from the fresh list is kept as a
-///   "(custom)" entry rather than silently dropped.
+/// Fetch server models only on explicit refresh.
 class _ModelSelector extends StatefulWidget {
   const _ModelSelector({
     required this.serverUrl,
@@ -2121,31 +2109,26 @@ class _ModelSelector extends StatefulWidget {
 
 class _ModelSelectorState extends State<_ModelSelector> {
   List<String> _models = const [];
-  bool _loading = true;
+  bool _loading = false;
   bool _stale = false;
   bool _textMode = false;
   int _generation = 0;
-  Timer? _urlDebounce;
   late TextEditingController _textController;
 
   @override
   void initState() {
     super.initState();
     _textController = TextEditingController(text: widget.selectedModel);
-    _loadCached().then((_) {
-      if (mounted) _fetch();
-    });
+    unawaited(_loadCached());
   }
 
   @override
   void didUpdateWidget(covariant _ModelSelector oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.serverUrl != widget.serverUrl) {
-      // Debounce: the URL field commits on every keystroke.
-      _urlDebounce?.cancel();
-      _urlDebounce = Timer(const Duration(seconds: 1), () {
-        if (mounted) _fetch();
-      });
+      _generation++;
+      _loading = false;
+      _models = const [];
     }
     if (oldWidget.selectedModel != widget.selectedModel &&
         _textController.text != widget.selectedModel) {
@@ -2155,7 +2138,6 @@ class _ModelSelectorState extends State<_ModelSelector> {
 
   @override
   void dispose() {
-    _urlDebounce?.cancel();
     _textController.dispose();
     super.dispose();
   }
@@ -2268,7 +2250,7 @@ class _ModelSelectorState extends State<_ModelSelector> {
               padding: const EdgeInsets.only(top: 4),
               child: IconButton(
                 tooltip: 'Refresh model list',
-                onPressed: _loading ? null : _fetch,
+                onPressed: _loading || widget.serverUrl.isEmpty ? null : _fetch,
                 icon: _loading
                     ? const SizedBox(
                         width: 20,

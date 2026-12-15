@@ -110,16 +110,16 @@ class CompanionSettings {
     this.wakeWordModel = 'hey_jarvis',
     this.wakeWordSensitivity = 0.5,
     this.lmStudioEnabled = false,
-    this.lmStudioUrl = 'http://100.68.208.113:1234',
+    this.lmStudioUrl = '',
     this.lmStudioModel = '',
     this.lmStudioChatModel = '',
     this.lmStudioAgentModel = '',
     this.systemOneEnabled = false,
-    this.systemOneUrl = 'http://100.68.208.113:8765',
+    this.systemOneUrl = '',
     this.voiceProvider = 'android',
     this.openRouterModel = 'fish-audio/s2.1-pro-free:free',
     this.openRouterVoice = '',
-    this.localTtsBase = 'http://192.168.1.96:8799',
+    this.localTtsBase = '',
     this.homeAssistantEnabled = false,
     this.homeAssistantBaseUrl = '',
     this.mqttEnabled = false,
@@ -193,7 +193,7 @@ class CompanionSettings {
   /// user opts in.
   final bool lmStudioEnabled;
 
-  /// Base URL of the LM Studio server, e.g. http://100.68.208.113:1234.
+  /// Base URL of the LM Studio server.
   final String lmStudioUrl;
 
   /// Model id to request, or '' to use the server default. Never
@@ -212,7 +212,7 @@ class CompanionSettings {
   /// it to the local model. Opt-in; off by default.
   final bool systemOneEnabled;
 
-  /// Base URL of the SystemOne router, e.g. http://100.68.208.113:8765.
+  /// Base URL of the SystemOne router.
   final String systemOneUrl;
 
   /// Voice provider: 'android' (native on-device TTS, the default) or
@@ -491,7 +491,7 @@ class CompanionSettings {
     return number;
   }
 
-  /// LM Studio URL: must be http(s). Falls back to the Mac mini default.
+  /// LM Studio URL: must be http(s). Empty until configured.
   static String _lmStudioUrl(Object? value) {
     if (value is String) {
       final url = value.trim();
@@ -500,7 +500,7 @@ class CompanionSettings {
         return url;
       }
     }
-    return 'http://100.68.208.113:1234';
+    return '';
   }
 
   /// Model id: free text, empty means server default. Capped in length so
@@ -521,7 +521,7 @@ class CompanionSettings {
     return _lmStudioModel(legacy);
   }
 
-  /// SystemOne URL: must be http(s). Falls back to the Mac mini default.
+  /// SystemOne URL: must be http(s). Empty until configured.
   static String _systemOneUrl(Object? value) {
     if (value is String) {
       final url = value.trim();
@@ -530,7 +530,7 @@ class CompanionSettings {
         return url;
       }
     }
-    return 'http://100.68.208.113:8765';
+    return '';
   }
 
   /// Voice provider: 'openrouter' only when explicitly stored; anything
@@ -550,7 +550,7 @@ class CompanionSettings {
     return id;
   }
 
-  /// Local TTS server base URL: an http(s) URL, else the LAN default.
+  /// Local TTS server base URL: an http(s) URL, else empty.
   static String _localTtsBase(Object? value) {
     if (value is String) {
       final url = value.trim();
@@ -559,7 +559,7 @@ class CompanionSettings {
         return url.replaceAll(RegExp(r'/+$'), '');
       }
     }
-    return 'http://192.168.1.96:8799';
+    return '';
   }
 
   /// OpenRouter voice id: same shape as a model id; empty means the

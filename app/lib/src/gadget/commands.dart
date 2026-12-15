@@ -1525,7 +1525,7 @@ class CompanionExecutor {
       usbSerialEnabled: usbSerialEnabled?.call() == true,
       cameraFacing: cameraFacing?.call() ?? 'back',
       systemOneEnabled: systemOneEnabled?.call() == true,
-      systemOneUrl: systemOneUrl?.call() ?? 'http://100.68.208.113:8765',
+      systemOneUrl: systemOneUrl?.call() ?? '',
       speakAllowed: speakReplies?.call() ?? true,
     );
     final result = await service.runTask(instruction.trim());

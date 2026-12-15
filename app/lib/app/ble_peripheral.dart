@@ -268,7 +268,7 @@ class BlePeripheralManager {
   ///
   /// Returns true while advertising is up. Safe to call again after
   /// [stop]; calling while active is a no-op returning true.
-  Future<bool> start() async {
+  Future<bool> start({String? sdkToken}) async {
     if (isActive || _state == BlePeripheralState.starting) {
       return true;
     }
@@ -312,6 +312,7 @@ class BlePeripheralManager {
 
     final setup = SetupController(
       pairing: PairingSession(
+        sdkToken: sdkToken,
         nodeId: _identity.nodeId,
         deviceId: _identity.deviceId,
         mac: _identity.mac,

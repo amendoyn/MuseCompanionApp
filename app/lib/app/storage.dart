@@ -207,7 +207,7 @@ class SettingsStore {
       'lm_studio_enabled':
           _prefs.getBool('${_settingsPrefix}lm_studio_enabled') ?? false,
       'lm_studio_url':
-          _prefs.getString('${_settingsPrefix}lm_studio_url'),
+          _prefs.getString('${_settingsPrefix}custom_lm_studio_url'),
       'lm_studio_model':
           _prefs.getString('${_settingsPrefix}lm_studio_model'),
       'lm_studio_chat_model':
@@ -217,7 +217,7 @@ class SettingsStore {
       'system_one_enabled':
           _prefs.getBool('${_settingsPrefix}system_one_enabled') ?? false,
       'system_one_url':
-          _prefs.getString('${_settingsPrefix}system_one_url'),
+          _prefs.getString('${_settingsPrefix}custom_system_one_url'),
       'voice_provider':
           _prefs.getString('${_settingsPrefix}voice_provider'),
       'openrouter_model':
@@ -225,7 +225,7 @@ class SettingsStore {
       'openrouter_voice':
           _prefs.getString('${_settingsPrefix}openrouter_voice'),
       'local_tts_base':
-          _prefs.getString('${_settingsPrefix}local_tts_base'),
+          _prefs.getString('${_settingsPrefix}custom_local_tts_base'),
     });
   }
 
@@ -293,7 +293,7 @@ class SettingsStore {
       settings.lmStudioEnabled,
     );
     await _prefs.setString(
-      '${_settingsPrefix}lm_studio_url',
+      '${_settingsPrefix}custom_lm_studio_url',
       settings.lmStudioUrl,
     );
     await _prefs.setString(
@@ -313,7 +313,7 @@ class SettingsStore {
       settings.systemOneEnabled,
     );
     await _prefs.setString(
-      '${_settingsPrefix}system_one_url',
+      '${_settingsPrefix}custom_system_one_url',
       settings.systemOneUrl,
     );
     await _prefs.setString(
@@ -329,7 +329,7 @@ class SettingsStore {
       settings.openRouterVoice,
     );
     await _prefs.setString(
-      '${_settingsPrefix}local_tts_base',
+      '${_settingsPrefix}custom_local_tts_base',
       settings.localTtsBase,
     );
     await _prefs.setBool(

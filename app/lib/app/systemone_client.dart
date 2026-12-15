@@ -2,7 +2,7 @@
 // for a task, so the LM Studio integration can send a focused tool subset
 // instead of all 18 tools every time.
 //
-// SystemOne runs on the Mac (default http://100.68.208.113:8765).
+// SystemOne runs on the Mac (default https://server.example:8765).
 // POST /v1/systemone/route {"task": "..."} -> route.ranked_tools:
 //   [{"id": "apple-events", "kind": "mcp", "relevance": 0.4}, ...]
 //
@@ -32,7 +32,7 @@ class RankedTool {
 class SystemOneClient {
   SystemOneClient({required this.baseUrl});
 
-  /// e.g. http://100.68.208.113:8765 (no trailing slash).
+  /// e.g. https://server.example:8765 (no trailing slash).
   final String baseUrl;
 
   Uri get _route => Uri.parse(

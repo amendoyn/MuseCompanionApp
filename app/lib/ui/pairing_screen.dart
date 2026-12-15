@@ -120,7 +120,8 @@ class _PairingScreenState extends State<PairingScreen> {
     final scope = AppScope.of(context);
     final ble = scope.ble;
     setState(() => _busy = true);
-    await _saveSdkToken(scope);
+    final token = _sdkController.text.trim();
+    await _saveSdkToken(scope, token);
     try {
       if (Platform.isAndroid) {
         final statuses = await [
@@ -138,11 +139,11 @@ class _PairingScreenState extends State<PairingScreen> {
           return;
         }
       }
-      await ble.start();
+      await ble.start(sdkToken: token.isEmpty ? null : token);
     } on MissingPluginException {
       // No permission plugin (tests, desktop): the manager reports what
       // the native side can actually do.
-      await ble.start();
+      await ble.start(sdkToken: token.isEmpty ? null : token);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -152,20 +153,19 @@ class _PairingScreenState extends State<PairingScreen> {
   ///
   /// A storage failure must not block pairing: the token is optional, so
   /// the wizard notes it and carries on.
-  Future<void> _saveSdkToken(AppScope scope) async {
-    final token = _sdkController.text.trim();
+  Future<void> _saveSdkToken(AppScope scope, String token) async {
+    scope.service.setSdkToken(token.isEmpty ? null : token);
     try {
       if (token.isEmpty) {
         await scope.sdkTokens.delete();
       } else {
         await scope.sdkTokens.save(token);
       }
-      scope.service.setSdkToken(token.isEmpty ? null : token);
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Could not save the SDK token; continuing without it.'),
+          content: Text('Could not save the SDK token; using it for this session only.'),
         ),
       );
     }
@@ -363,9 +363,9 @@ class _IdleCard extends StatelessWidget {
             enableSuggestions: false,
             autocorrect: false,
             decoration: const InputDecoration(
-              labelText: 'SDK token (optional)',
+              labelText: 'SDK token',
               helperText:
-                  'From gadgets.muse.ai — only for developer gadget features.',
+                  'Use a token from gadgets.muse.ai to pair.',
               helperMaxLines: 2,
               border: OutlineInputBorder(),
               prefixIcon: Icon(Icons.key_outlined),

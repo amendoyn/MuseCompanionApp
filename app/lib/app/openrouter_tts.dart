@@ -59,7 +59,7 @@ const String kQwen3Model = 'qwen3-tts';
 
 /// Default base URL of the local Mac TTS server (LAN). Editable
 /// in Settings; the server speaks the same /v1/audio/speech shape.
-const String kDefaultLocalTtsBase = 'http://192.168.1.96:8799';
+const String kDefaultLocalTtsBase = '';
 
 /// Whether [model] is served by the local Mac TTS server.
 bool isLocalTtsModel(String model) =>

@@ -82,7 +82,7 @@ class LocalAiService {
     this.cameraFacing = 'back',
     this.speakAllowed = true,
     this.systemOneEnabled = false,
-    this.systemOneUrl = 'http://100.68.208.113:8765',
+    this.systemOneUrl = '',
     this.modelRole = 'agent',
     this.approver,
     this.onCanvasDocument,
@@ -98,7 +98,7 @@ class LocalAiService {
   final void Function(String docId, String title, bool updated)?
   onCanvasDocument;
 
-  /// e.g. http://100.68.208.113:1234 (no trailing slash).
+  /// e.g. https://server.example:1234 (no trailing slash).
   final String baseUrl;
 
   /// Model id, or '' to use the server default.
@@ -120,7 +120,7 @@ class LocalAiService {
   /// When true, ask SystemOne to narrow the tool list per task.
   final bool systemOneEnabled;
 
-  /// SystemOne router base URL, e.g. http://100.68.208.113:8765.
+  /// SystemOne router base URL, e.g. https://server.example:8765.
   final String systemOneUrl;
 
   Uri get _models =>
